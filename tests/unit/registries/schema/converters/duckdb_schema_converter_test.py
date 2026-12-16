@@ -235,8 +235,8 @@ def test_load_should_restore_dumped_schema():
             {
                 "name": "id",
                 "logicalType": "integer",
-                "physicalType": "BIGINT",
-                "logicalTypeOptions": {"format": "i64"},
+                "physicalType": "INTEGER",
+                "logicalTypeOptions": {"format": "i32"},
             },
             {
                 "name": "total",
