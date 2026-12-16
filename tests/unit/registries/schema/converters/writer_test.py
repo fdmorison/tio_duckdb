@@ -37,8 +37,8 @@ def test_write_should_write_no_columns_when_schema_has_no_properties():
     [
         ("boolean", "BOOLEAN"),
         ("string", "VARCHAR"),
-        ("integer", "BIGINT"),
-        ("number", "DOUBLE"),
+        ("integer", "INTEGER"),
+        ("number", "FLOAT"),
         ("date", "DATE"),
         ("time", "TIME"),
         ("timestamp", "TIMESTAMP WITH TIME ZONE"),
@@ -93,7 +93,7 @@ def test_write_should_ignore_physical_type_when_picking_duckdb_type():
 
     # Assert
     actual = result
-    expected = {"id": "BIGINT"}
+    expected = {"id": "INTEGER"}
     assert actual == expected
 
 
@@ -268,7 +268,7 @@ def test_write_should_write_array_with_exact_item_count_as_fixed_size_array():
 
     # Assert
     actual = result
-    expected = {"rgb": "BIGINT[3]"}
+    expected = {"rgb": "INTEGER[3]"}
     assert actual == expected
 
 
@@ -293,7 +293,7 @@ def test_write_should_write_array_as_list_when_item_count_is_not_exact(logical_t
 
     # Assert
     actual = result
-    expected = {"rgb": "BIGINT[]"}
+    expected = {"rgb": "INTEGER[]"}
     assert actual == expected
 
 
@@ -306,7 +306,7 @@ def test_write_should_write_map_with_key_and_value_types():
 
     # Assert
     actual = result
-    expected = {"scores": "MAP(VARCHAR, BIGINT)"}
+    expected = {"scores": "MAP(VARCHAR, INTEGER)"}
     assert actual == expected
 
 

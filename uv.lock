@@ -2942,7 +2942,7 @@ test = [
 
 [[package]]
 name = "tiozin"
-version = "6.0.2"
+version = "6.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "environs" },
@@ -2964,9 +2964,9 @@ dependencies = [
     { name = "uuid-utils" },
     { name = "wrapt" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/48/fc/ebca4ab5f701ecb68d5d1ebd79df52aec9e3c078c38de3b95299548f0822/tiozin-6.0.2.tar.gz", hash = "sha256:a98f0367e19038b2d54c01363f4384cb70f9764bff2b456a45b0ee093f26212a", size = 144489, upload-time = "2026-11-22T15:47:35.779Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d3/25/a86ebc6bbfab8efd21a6fdcda0f309bbc8557e04462bedfc0f7cc22bed8a/tiozin-6.1.0.tar.gz", hash = "sha256:a73c8b7d0b14159c77846a9c2ddceb476f2ac7a7d6e0f832e93ef872ec192501", size = 163797, upload-time = "2026-12-16T05:38:59.35Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/45/80/d53fd9082b942564d98a0c9a10c26eada9929a2d2289035f5f6ad4ca0cfd/tiozin-6.0.2-py3-none-any.whl", hash = "sha256:a2f16f4e32e07e6ee7b9190a0d6730d10c495f04df0a9871eb7914c527d0e5cd", size = 223949, upload-time = "2026-11-22T15:47:34.79Z" },
+    { url = "https://files.pythonhosted.org/packages/79/f5/59815bb35bebbd3eb861b736b1c5703d4f76369054271a3c91222d02fd38/tiozin-6.1.0-py3-none-any.whl", hash = "sha256:09ce491d615f4b139d31e5d98a1b29bf7d003f06845bcb9a3e9aa42b83c87d58", size = 245713, upload-time = "2026-12-16T05:38:57.936Z" },
 ]
 
 [[package]]
