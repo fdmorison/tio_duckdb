@@ -2913,7 +2913,7 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "duckdb", specifier = ">=1.4.4,<2.0.0" },
-    { name = "tiozin", specifier = ">=6.0.0" },
+    { name = "tiozin", specifier = ">=6.1.0" },
 ]
 
 [package.metadata.requires-dev]
