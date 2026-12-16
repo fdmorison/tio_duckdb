@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from tiozin.api.metadata.schema.converters import conventions as conv
+from tiozin.api.metadata.schema.model import TiozinTimeUnit
 
 DUCKDB_BOOLEAN_TYPE = "BOOLEAN"
 DUCKDB_VARCHAR_TYPE = "VARCHAR"
@@ -50,14 +50,14 @@ DUCKDB_NUMBER_BY_FORMAT = {
 }
 
 DUCKDB_TIMESTAMP_UNITS = {
-    "TIMESTAMP_MS": conv.MILLIS,
-    "TIMESTAMP": conv.MICROS,
-    "TIMESTAMP_NS": conv.NANOS,
+    "TIMESTAMP_MS": TiozinTimeUnit.MILLIS,
+    "TIMESTAMP": TiozinTimeUnit.MICROS,
+    "TIMESTAMP_NS": TiozinTimeUnit.NANOS,
 }
 DUCKDB_TIMESTAMP_BY_UNIT = {
-    conv.MILLIS: "TIMESTAMP_MS",
-    conv.MICROS: "TIMESTAMP",
-    conv.NANOS: "TIMESTAMP_NS",
+    TiozinTimeUnit.MILLIS: "TIMESTAMP_MS",
+    TiozinTimeUnit.MICROS: "TIMESTAMP",
+    TiozinTimeUnit.NANOS: "TIMESTAMP_NS",
 }
 
 DUCKDB_TYPE_ALIASES = {

@@ -3,9 +3,13 @@ from __future__ import annotations
 from typing import Any
 
 from tiozin import Schema
-from tiozin.api.metadata.schema.converters import conventions as conv
 from tiozin.api.metadata.schema.exceptions import SchemaError
-from tiozin.api.metadata.schema.model import LogicalType, Property
+from tiozin.api.metadata.schema.model import (
+    LogicalType,
+    Property,
+    TiozinLogicalType,
+    TiozinTimeUnit,
+)
 
 from . import constants as const
 from .duckdb_type import DuckdbType
@@ -82,7 +86,7 @@ class DuckdbSchemaReader:
             case const.DUCKDB_UUID_TYPE:
                 return Property(
                     logicalType=LogicalType.STRING,
-                    logicalTypeOptions={"format": conv.UUID_FORMAT},
+                    logicalTypeOptions={"format": TiozinLogicalType.UUID},
                     **attributes,
                 )
             case const.DUCKDB_BLOB_TYPE:
@@ -90,7 +94,9 @@ class DuckdbSchemaReader:
             case const.DUCKDB_DATE_TYPE:
                 return Property(logicalType=LogicalType.DATE, **attributes)
             case const.DUCKDB_TIME_TYPE:
-                return Property(logicalType=LogicalType.TIME, timeUnit=conv.MICROS, **attributes)
+                return Property(
+                    logicalType=LogicalType.TIME, timeUnit=TiozinTimeUnit.MICROS, **attributes
+                )
             case type_name if type_name in const.DUCKDB_TIMESTAMP_UNITS:
                 return Property(
                     logicalType=LogicalType.TIMESTAMP,
@@ -101,7 +107,7 @@ class DuckdbSchemaReader:
             case const.DUCKDB_TIMESTAMP_TZ_TYPE:
                 return Property(
                     logicalType=LogicalType.TIMESTAMP,
-                    timeUnit=conv.MICROS,
+                    timeUnit=TiozinTimeUnit.MICROS,
                     **attributes,
                 )
             case const.DUCKDB_STRUCT_TYPE:

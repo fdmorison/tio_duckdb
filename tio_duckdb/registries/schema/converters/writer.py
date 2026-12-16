@@ -3,10 +3,9 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from tiozin import Schema
-from tiozin.api.metadata.schema.converters import conventions as conv
+from tiozin import Schema, config
 from tiozin.api.metadata.schema.exceptions import SchemaError
-from tiozin.api.metadata.schema.model import LogicalType, Property
+from tiozin.api.metadata.schema.model import LogicalType, Property, TiozinLogicalType
 from tiozin.utils import default
 
 from . import constants as const
@@ -53,13 +52,13 @@ class DuckdbSchemaWriter:
             case Property(logicalType=LogicalType.STRING, binary=True):
                 return const.DUCKDB_BLOB_TYPE
             case Property(logicalType=LogicalType.STRING):
-                is_uuid = self.option_value(property, "format") == conv.UUID_FORMAT
+                is_uuid = self.option_value(property, "format") == TiozinLogicalType.UUID
                 return const.DUCKDB_UUID_TYPE if is_uuid else const.DUCKDB_VARCHAR_TYPE
             case Property(logicalType=LogicalType.INTEGER):
                 return self.type_by_format(
                     property,
                     const.DUCKDB_INTEGER_BY_FORMAT,
-                    conv.DEFAULT_INTEGER_FORMAT,
+                    config.default_schema_integer_format,
                 )
             case Property(logicalType=LogicalType.NUMBER, precision=int() as precision):
                 return f"{const.DUCKDB_DECIMAL_TYPE}({precision},{default(property.scale, 0)})"
@@ -67,7 +66,7 @@ class DuckdbSchemaWriter:
                 return self.type_by_format(
                     property,
                     const.DUCKDB_NUMBER_BY_FORMAT,
-                    conv.DEFAULT_NUMBER_FORMAT,
+                    config.default_schema_number_format,
                 )
             case Property(logicalType=LogicalType.BOOLEAN):
                 return const.DUCKDB_BOOLEAN_TYPE
@@ -77,7 +76,7 @@ class DuckdbSchemaWriter:
                 return const.DUCKDB_TIME_TYPE
             case Property(logicalType=LogicalType.TIMESTAMP):
                 if self.option_value(property, "timezone") is False:
-                    unit = default(property.timeUnit, conv.DEFAULT_TIME_UNIT)
+                    unit = default(property.timeUnit, config.default_schema_time_unit)
                     return const.DUCKDB_TIMESTAMP_BY_UNIT[unit]
                 return const.DUCKDB_TIMESTAMP_TZ_TYPE
             case Property(logicalType=LogicalType.OBJECT):
